@@ -1,0 +1,91 @@
+name: تنبيه عن قطار
+
+on:
+  workflow_dispatch:
+    inputs:
+      type:
+        description: ماذا حدث؟
+        type: choice
+        required: true
+        options:
+          - ملغي
+          - متأخر
+          - لن يقف في محطات
+          - ملحوظة فقط
+          - رفع التنبيه عن قطارات أو خط
+          - مسح كل التنبيهات
+      trains:
+        description: "أرقام القطارات، وبينها مسافة (مثال: 903 905)"
+      line:
+        description: أو خط كامل (للتأخير والملحوظات)
+        type: choice
+        default: بدون خط
+        options:
+          - بدون خط
+          - القاهرة – الإسكندرية
+          - الصعيد (القاهرة – أسوان)
+          - الشرقية والقناة
+          - وسط الدلتا (طنطا – المنصورة – دمياط)
+      late:
+        description: "التأخير بالدقائق (مثال: 60)"
+      skips:
+        description: "المحطات التي لن يقف فيها، وبينها فاصلة"
+      from:
+        description: "من يوم (مثال: 28/12). فارغ = اليوم"
+      days:
+        description: عدد الأيام (0 = حتى ترفعه بنفسك)
+        default: "1"
+      until:
+        description: "ينتهي في آخر يوم الساعة (مثال: 11). فارغ = آخر اليوم"
+      reason:
+        description: السبب
+        type: choice
+        default: بدون سبب
+        options:
+          - بدون سبب
+          - شبورة
+          - طقس سيئ (مطر أو رياح)
+          - حادث
+          - أعمال صيانة
+          - عطل
+          - إجازة رسمية
+      text:
+        description: تفاصيل للركاب، ومعها لينك المصدر
+
+permissions:
+  contents: write
+  pages: write
+
+# Two forms sent together wait for each other.
+concurrency: alerts
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the alert
+        env:
+          ALERT_TYPE: ${{ inputs.type }}
+          ALERT_TRAINS: ${{ inputs.trains }}
+          ALERT_LINE: ${{ inputs.line }}
+          ALERT_LATE: ${{ inputs.late }}
+          ALERT_SKIPS: ${{ inputs.skips }}
+          ALERT_FROM: ${{ inputs.from }}
+          ALERT_DAYS: ${{ inputs.days }}
+          ALERT_UNTIL: ${{ inputs.until }}
+          ALERT_REASON: ${{ inputs.reason }}
+          ALERT_TEXT: ${{ inputs.text }}
+        run: python3 tools/alerts.py
+      - name: Publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git commit -am "Update the train alerts"
+          git push
+          # A push with this token does not rebuild the site by itself.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
