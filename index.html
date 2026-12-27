@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مواعيد القطارات</title>
+<meta name="description" content="مواعيد قطارات مصر من غير نت، وسرعة القطر الحقيقية، ومنبه يصحّيك قبل محطتك. نسخة تجريبية مجانية للأندرويد.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="مواعيد القطارات: نام في القطر وانت مطمّن">
+<meta property="og:description" content="مواعيد قطارات مصر من غير نت، وسرعة القطر الحقيقية، ومنبه يصحّيك قبل محطتك.">
+<meta property="og:url" content="https://elshoram974.github.io/egypt_trains_releases/">
+<meta property="og:image" content="https://elshoram974.github.io/egypt_trains_releases/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07544f">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/cairo-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Cairo;font-weight:400;src:url(fonts/cairo-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-700.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1413);--ink:light-dark(#14211f,#e6efed);--soft:light-dark(#4d5f5c,#a3b5b2);--field:light-dark(#dff2ee,#10302d);--line:light-dark(#0e6e68,#7fd6cb);--deep:#07544f;--sun:#ffb95c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Cairo,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.in{max-width:1160px;margin:auto;padding-inline:max(5vw,18px)}
+.hero{background:linear-gradient(#0f8279,#07544f);color:#fff;overflow:hidden;position:relative}
+.hero .in{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;min-height:min(700px,92vh)}
+.name{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
+.name img{width:54px;border-radius:13px}
+.say{padding-block:44px}
+h1{text-wrap:balance;font-size:clamp(35px,5.4vw,58px);line-height:1.28;margin-block:22px 14px}
+.say>p{font-size:19px;max-width:32em;color:#e2f4f1}
+.get{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--sun);color:#2b1a00;font-weight:700;font-size:21px;text-decoration:none;padding:14px 34px;border-radius:99px;min-height:60px;margin-top:26px;transition:transform .15s}
+.get:hover{transform:translateY(-2px)}
+.get:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.get svg{width:25px;flex:none}
+.under{font-size:15px;color:#c6e7e2;margin-top:12px}
+.warn{background:#ffffff1f;border-radius:14px;padding:12px 16px;margin-top:18px;font-size:16px}
+.warn[hidden]{display:none}
+.phones{position:relative;align-self:end;height:clamp(420px,52vw,630px)}
+.phone{border:9px solid #0a1a18;border-radius:42px;overflow:hidden;background:#0a1a18;box-shadow:0 24px 50px #00211e80}
+.phone img{border-radius:32px;width:100%}
+.phones .phone{position:absolute;width:min(290px,56%);top:26px}
+.phones .a{inset-inline-start:2%;z-index:2}
+.phones .b{inset-inline-end:2%;top:118px}
+.facts{background:var(--field)}
+.facts .in{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-block:26px;text-align:center}
+.facts b{display:block;font-size:clamp(25px,3.4vw,36px);line-height:1.3;color:var(--line)}
+.facts span{font-size:16px;color:var(--soft)}
+/* The way: each feature is a stop on one line. */
+.way{padding-block:clamp(20px,4vw,48px)}
+.stop{display:grid;grid-template-columns:34px 1fr minmax(210px,300px);column-gap:clamp(16px,4vw,56px);align-items:center;position:relative;padding-block:clamp(26px,4vw,52px)}
+.stop::before{content:"";position:absolute;inset-inline-start:14px;top:0;bottom:0;width:6px;background:var(--line)}
+.stop:first-child::before{top:50%}.stop:last-child::before{bottom:50%}
+.dot{width:34px;height:34px;border-radius:50%;background:var(--bg);border:7px solid var(--line);z-index:1}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4}
+.stop p{color:var(--soft);font-size:18px;margin-top:8px;max-width:34em}
+.stop ul{padding:0;margin-top:16px;list-style:none;display:grid;gap:8px}
+.stop li{padding-inline-start:22px;position:relative}
+.stop li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:9px;height:9px;border-radius:50%;background:var(--sun)}
+.stop .phone{border-width:7px;border-radius:36px;box-shadow:0 14px 34px #00211e33}.stop .phone img{border-radius:28px}
+.how{background:var(--field);padding-block:clamp(36px,5vw,64px)}
+.how ol{list-style:none;padding:0;counter-reset:n;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:24px}
+.how li{counter-increment:n}
+.how li::before{content:counter(n);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--line);color:var(--bg);font-weight:700;font-size:22px;margin-bottom:10px}
+.how h3{font-size:20px}
+.how li p,.know p{color:var(--soft)}
+.know{padding-block:clamp(36px,5vw,64px)}
+.know .in{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.know h3{font-size:20px;margin-bottom:4px}
+.end{background:var(--deep);color:#fff;text-align:center;padding-block:clamp(40px,6vw,72px)}
+.end small{display:block;margin-top:34px;font-size:14px;color:#bfe0db}
+@media(max-width:820px){
+ .hero .in{grid-template-columns:1fr;min-height:0}
+ .say{padding-block:26px 0}.get{width:100%}
+ .phones{height:430px;max-width:440px;width:100%;margin-inline:auto}
+ .facts .in{grid-template-columns:1fr 1fr}
+ .stop{grid-template-columns:34px 1fr}.stop .phone{grid-column:2;margin-top:22px;max-width:270px}
+ .stop>.dot{align-self:start;margin-top:8px}
+ .stop:first-child::before{top:50px}.stop:last-child::before{bottom:auto;height:60px}
+ .how ol,.know .in{grid-template-columns:1fr}
+ .how li{display:grid;grid-template-columns:46px 1fr;column-gap:14px}.how li::before{grid-row:span 2}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.get{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <div class="say">
+  <div class="name"><img src="img/icon.png" width="54" height="54" alt="">مواعيد القطارات</div>
+  <h1>نام في القطر وانت مطمّن</h1>
+  <p>مواعيد قطارات مصر في موبايلك من غير نت، ومنبه بيصحّيك قبل محطتك، وسرعة القطر وهتوصل الساعة كام بجد.</p>
+  <a class="get" id="get" href="https://github.com/elshoram974/egypt_trains_releases/releases/latest/download/egypt-trains.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>حمّل التطبيق مجانًا</a>
+  <p class="under">للأندرويد، حوالي 40 ميجا. <span id="version"></span></p>
+  <p class="warn" id="warn" hidden></p>
+ </div>
+ <div class="phones">
+  <div class="phone a"><img src="img/trains.webp" width="786" height="1704" alt="قطارات القاهرة طنطا: أقرب قطر وباقي كام، وتحته جدول بالمواعيد والأسعار"></div>
+  <div class="phone b"><img src="img/ringing.webp" width="786" height="1704" alt="المنبه بيرن: قرّبت على طنطا، فاضل 2.9 كم"></div>
+ </div>
+</div></header>
+
+<section class="facts"><div class="in">
+ <div><b>778</b><span>قطر</span></div>
+ <div><b>657</b><span>محطة</span></div>
+ <div><b>من غير نت</b><span>المواعيد كلها على موبايلك</span></div>
+ <div><b>من غير إعلانات</b><span>ولا حساب ولا تسجيل</span></div>
+</div></section>
+
+<main class="in way">
+ <section class="stop"><i class="dot"></i><div>
+  <h2>اعرف قطرك في ثانية</h2>
+  <p>اختار رايح منين لفين، وشوف أقرب قطر وباقي عليه كام دقيقة.</p>
+  <ul><li>النوع، والسعر التقريبي، والمحطات اللي بيقف فيها</li><li>أيام التشغيل، عشان متروحش لقطر مش شغال النهارده</li><li>جدول أو كروت، فاتح أو غامق، عربي أو إنجليزي</li></ul>
+ </div><div class="phone"><img loading="lazy" src="img/train.webp" width="786" height="1704" alt="صفحة قطر 1008 من الإسكندرية لأسوان بمواعيد كل محطة"></div></section>
+
+ <section class="stop"><i class="dot"></i><div>
+  <h2>منبه بيرن بالمكان، مش بالساعة</h2>
+  <p>القطر اتأخر؟ مش مشكلة. المنبه بيرن لما تقرّب من محطتك فعلًا.</p>
+  <ul><li>إشعار قبلها عشان تجهّز حاجتك</li><li>غفوة بترجع ترن قبل ما محطتك تفوتك</li><li>على أندرويد بيرن حتى لو الموبايل صامت</li></ul>
+ </div><div class="phone"><img loading="lazy" src="img/alarm-map.webp" width="786" height="1704" alt="المنبه على الخريطة: دايرة 3 كم حوالين محطة طنطا"></div></section>
+
+ <section class="stop"><i class="dot"></i><div>
+  <h2>هنوصل إمتى بجد؟</h2>
+  <p>دوس "أنا راكب القطر ده"، والتطبيق يحسبها من مكانك وسرعة القطر.</p>
+  <ul><li>سرعة القطر دلوقتي والسرعة المفروضة</li><li>فاضل قد إيه، وهتوصل الساعة كام، ومتأخر كام دقيقة</li><li>إشعار بالمحطة الجاية وانت على أي تطبيق تاني</li></ul>
+ </div><div class="phone"><img loading="lazy" src="img/ride.webp" width="786" height="1704" alt="السرعة 108 كم في الساعة، فاضل 24 دقيقة على الإسكندرية، والتأخير 3 دقايق"></div></section>
+
+ <section class="stop"><i class="dot"></i><div>
+  <h2>المنبه على مزاجك</h2>
+  <p>كل حاجة تتغير وتتحفظ لوحدها.</p>
+  <ul><li>نغمات جاهزة، أو نغمة من موبايلك، أو أغنية</li><li>صوت يعلى واحدة واحدة</li><li>مدة الغفوة، والمسافة اللي يرن عندها</li></ul>
+ </div><div class="phone"><img loading="lazy" src="img/alarm-settings.webp" width="786" height="1704" alt="إعدادات المنبه بالوضع الغامق: النغمات وعلو الصوت"></div></section>
+</main>
+
+<section class="how"><div class="in">
+ <h2>إزاي تنزّله؟</h2>
+ <ol>
+  <li><h3>دوس "حمّل التطبيق"</h3><p>لو فاتح من فيسبوك أو ماسنجر والتحميل مابدأش، افتح اللينك في كروم.</p></li>
+  <li><h3>افتح الملف</h3><p>هتلاقيه في الإشعارات أو في "التنزيلات" باسم egypt-trains.apk.</p></li>
+  <li><h3>اسمح بالتثبيت</h3><p>الموبايل هيسألك أول مرة بس، لأن التطبيق لسه مش على جوجل بلاي. اسمح للمتصفح، وارجع دوس "تثبيت".</p></li>
+ </ol>
+</div></section>
+
+<section class="know"><div class="in">
+ <div><h3>دي نسخة تجريبية</h3><p>ممكن تلاقي غلطة في ميعاد أو سعر. متعتمدش على المنبه لوحده أول كام مرة، وراجع ميعاد السفر المهم من السكة الحديد.</p></div>
+ <div><h3>لقيت مشكلة؟</h3><p>خد صورة للشاشة وابعتها للي بعتلك اللينك، مع رقم القطر ونوع موبايلك. ده أكتر حاجة بتساعدنا.</p></div>
+ <div><h3>مكانك ليك انت</h3><p>التطبيق بيطلب مكانك لما تستخدم المنبه أو السرعة أو الخريطة بس، وبيحسب كل حاجة على موبايلك من غير ما يبعته لنا.</p></div>
+</div></section>
+
+<footer class="end"><div class="in">
+ <h2>جرّبه في مشوارك الجاي</h2>
+ <a class="get" href="https://github.com/elshoram974/egypt_trains_releases/releases/latest/download/egypt-trains.apk">حمّل التطبيق</a>
+ <small>تطبيق غير رسمي ولا يتبع الهيئة القومية لسكك حديد مصر. الخرايط © مساهمو OpenStreetMap.</small>
+</div></footer>
+<script>
+{
+const say=t=>{const w=document.getElementById('warn');w.textContent=t;w.hidden=false};
+const ua=navigator.userAgent;
+if(/iPhone|iPad|iPod/.test(ua))say('النسخة دي للأندرويد بس. نسخة الآيفون لسه بتتجهّز.');
+else if(/FBAN|FBAV|Instagram|; wv\)/.test(ua))say('لو التحميل مابدأش: افتح القائمة فوق، واختار "فتح في المتصفح".');
+fetch('https://api.github.com/repos/elshoram974/egypt_trains_releases/releases/latest').then(r=>r.ok?r.json():0).then(r=>{
+ if(!r)return;
+ const d=new Date(r.published_at).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long'});
+ document.getElementById('version').textContent=`${r.name}، ${d}.`}).catch(()=>{});
+}
+</script>
+</body>
+</html>
