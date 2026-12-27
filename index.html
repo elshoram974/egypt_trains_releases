@@ -3,16 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مواعيد القطارات</title>
-<meta name="description" content="مواعيد قطارات مصر من غير نت، وسرعة القطر الحقيقية، ومنبه يصحّيك قبل محطتك. نسخة تجريبية مجانية للأندرويد.">
+<title>مواعيد القطارات: موعد وصول قطارك الفعلي</title>
+<meta name="description" content="اعرف موعد وصول قطارك الفعلي، محسوبًا من موقعك وسرعة القطار، مع مواعيد قطارات مصر بدون إنترنت ومنبّه يوقظك قبل محطتك. تطبيق مجاني للأندرويد.">
+<meta name="author" content="MRECode">
+<link rel="canonical" href="https://elshoram974.github.io/egypt_trains_releases/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
-<meta property="og:title" content="مواعيد القطارات: نام في القطر وانت مطمّن">
-<meta property="og:description" content="مواعيد قطارات مصر من غير نت، وسرعة القطر الحقيقية، ومنبه يصحّيك قبل محطتك.">
+<meta property="og:site_name" content="مواعيد القطارات">
+<meta property="og:title" content="اعرف متى يصل قطارك فعلًا">
+<meta property="og:description" content="يحسب التطبيق موعد وصولك من موقعك وسرعة القطار، ويوضح التأخير، وينبّهك قبل محطتك. مواعيد قطارات مصر بدون إنترنت.">
 <meta property="og:url" content="https://elshoram974.github.io/egypt_trains_releases/">
 <meta property="og:image" content="https://elshoram974.github.io/egypt_trains_releases/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تطبيق مواعيد القطارات: يتبقى 24 دقيقة، والوصول 11:33 ص، والتأخير 3 دقائق">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07544f">
 <link rel="icon" href="img/icon.png">
@@ -87,83 +91,98 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4}
  .how li{display:grid;grid-template-columns:46px 1fr;column-gap:14px}.how li::before{grid-row:span 2}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.get{transition:none}}
+.touch{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.touch a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 24px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--line);color:var(--line)}
+.touch a:first-child{background:var(--line);color:var(--bg)}
+.touch a:focus-visible{outline-color:var(--ink)}
+.touch bdi{font-weight:400}
+.talk{border-top:1px solid var(--field);padding-block:clamp(36px,5vw,64px)}
+.talk p{color:var(--soft);max-width:38em;margin-top:6px}
+.by{margin-top:26px;font-size:18px}
 </style>
 </head>
 <body>
 <header class="hero"><div class="in">
  <div class="say">
   <div class="name"><img src="img/icon.png" width="54" height="54" alt="">مواعيد القطارات</div>
-  <h1>نام في القطر وانت مطمّن</h1>
-  <p>مواعيد قطارات مصر في موبايلك من غير نت، ومنبه بيصحّيك قبل محطتك، وسرعة القطر وهتوصل الساعة كام بجد.</p>
-  <a class="get" id="get" href="egypt-trains.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>حمّل التطبيق مجانًا</a>
-  <p class="under">للأندرويد، حوالي 40 ميجا. نسخة 32، 27 ديسمبر 2026.</p>
+  <h1>اعرف متى يصل قطارك فعلًا</h1>
+  <p>يحسب التطبيق موعد وصولك من موقعك وسرعة القطار، ويوضح مقدار التأخير، وينبّهك قبل محطتك. ومعه مواعيد قطارات مصر كاملة بدون إنترنت.</p>
+  <a class="get" id="get" href="egypt-trains.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>تحميل التطبيق مجانًا</a>
+  <p class="under">للأندرويد، نحو 40 ميجابايت. الإصدار 33، ديسمبر 2026.</p>
   <p class="warn" id="warn" hidden></p>
  </div>
  <div class="phones">
-  <div class="phone a"><img src="img/trains.webp" width="786" height="1704" alt="قطارات القاهرة طنطا: أقرب قطر وباقي كام، وتحته جدول بالمواعيد والأسعار"></div>
-  <div class="phone b"><img src="img/ringing.webp" width="786" height="1704" alt="المنبه بيرن: قرّبت على طنطا، فاضل 2.9 كم"></div>
+  <div class="phone a"><img src="img/ride.webp" width="786" height="1704" alt="الطريق إلى الإسكندرية: يتبقى 24 دقيقة، والوصول 11:33 ص، والموعد الأصلي 11:30 ص، والتأخير 3 دقائق"></div>
+  <div class="phone b"><img src="img/trains.webp" width="786" height="1704" alt="قطارات القاهرة إلى طنطا: أقرب قطار والوقت المتبقي عليه، ثم جدول المواعيد والأسعار"></div>
  </div>
 </div></header>
 
 <section class="facts"><div class="in">
- <div><b>778</b><span>قطر</span></div>
+ <div><b>778</b><span>قطارًا</span></div>
  <div><b>657</b><span>محطة</span></div>
- <div><b>من غير نت</b><span>المواعيد كلها على موبايلك</span></div>
- <div><b>من غير إعلانات</b><span>ولا حساب ولا تسجيل</span></div>
+ <div><b>بدون إنترنت</b><span>كل المواعيد على هاتفك</span></div>
+ <div><b>بدون إعلانات</b><span>وبدون حساب أو تسجيل</span></div>
 </div></section>
 
 <main class="in way">
  <section class="stop"><i class="dot"></i><div>
-  <h2>اعرف قطرك في ثانية</h2>
-  <p>اختار رايح منين لفين، وشوف أقرب قطر وباقي عليه كام دقيقة.</p>
-  <ul><li>النوع، والسعر التقريبي، والمحطات اللي بيقف فيها</li><li>أيام التشغيل، عشان متروحش لقطر مش شغال النهارده</li><li>جدول أو كروت، فاتح أو غامق، عربي أو إنجليزي</li></ul>
- </div><div class="phone"><img loading="lazy" src="img/train.webp" width="786" height="1704" alt="صفحة قطر 1008 من الإسكندرية لأسوان بمواعيد كل محطة"></div></section>
+  <h2>موعد الوصول الحقيقي، لا موعد الجدول فقط</h2>
+  <p>اختر قطارك واضغط «أنا في هذا القطار»، فيقيس التطبيق سرعته ومكانه على السكة، ويحسب موعد وصولك ويحدّثه طوال الرحلة.</p>
+  <ul><li>الوقت المتبقي وموعد الوصول، مع احتساب وقت التوقف في المحطات</li><li>التأخير مقارنةً بالموعد الأصلي</li><li>السرعة الحالية والسرعة المقررة والمحطة التالية</li></ul>
+ </div><div class="phone"><img loading="lazy" src="img/ride.webp" width="786" height="1704" alt="موعد الوصول المحسوب 11:33 ص بدلًا من 11:30 ص، وسرعة القطار 108 كم في الساعة"></div></section>
 
  <section class="stop"><i class="dot"></i><div>
-  <h2>منبه بيرن بالمكان، مش بالساعة</h2>
-  <p>القطر اتأخر؟ مش مشكلة. المنبه بيرن لما تقرّب من محطتك فعلًا.</p>
-  <ul><li>إشعار قبلها عشان تجهّز حاجتك</li><li>غفوة بترجع ترن قبل ما محطتك تفوتك</li><li>على أندرويد بيرن حتى لو الموبايل صامت</li></ul>
- </div><div class="phone"><img loading="lazy" src="img/alarm-map.webp" width="786" height="1704" alt="المنبه على الخريطة: دايرة 3 كم حوالين محطة طنطا"></div></section>
+  <h2>منبّه يعمل بالمكان، لا بالساعة</h2>
+  <p>إذا تأخر القطار فلن يوقظك المنبّه مبكرًا، لأنه يرنّ عندما تقترب من محطتك فعلًا.</p>
+  <ul><li>إشعار مسبق لتجهّز أمتعتك</li><li>غفوة تعود للرنين قبل أن تفوتك المحطة</li><li>يرنّ على الأندرويد حتى لو كان الهاتف صامتًا</li></ul>
+ </div><div class="phone"><img loading="lazy" src="img/alarm-map.webp" width="786" height="1704" alt="المنبّه على الخريطة: دائرة نصف قطرها 3 كم حول محطة طنطا"></div></section>
 
  <section class="stop"><i class="dot"></i><div>
-  <h2>هنوصل إمتى بجد؟</h2>
-  <p>دوس "أنا راكب القطر ده"، والتطبيق يحسبها من مكانك وسرعة القطر.</p>
-  <ul><li>سرعة القطر دلوقتي والسرعة المفروضة</li><li>فاضل قد إيه، وهتوصل الساعة كام، ومتأخر كام دقيقة</li><li>إشعار بالمحطة الجاية وانت على أي تطبيق تاني</li></ul>
- </div><div class="phone"><img loading="lazy" src="img/ride.webp" width="786" height="1704" alt="السرعة 108 كم في الساعة، فاضل 24 دقيقة على الإسكندرية، والتأخير 3 دقايق"></div></section>
+  <h2>كل قطار بتفاصيله</h2>
+  <p>اختر محطة القيام ومحطة الوصول، ليظهر لك أقرب قطار والوقت المتبقي على قيامه.</p>
+  <ul><li>من أين يبدأ القطار وأين ينتهي، ونوعه وسعره التقريبي</li><li>أيام التشغيل، حتى لا تنتظر قطارًا لا يعمل اليوم</li><li>كل محطات التوقف ومواعيدها</li></ul>
+ </div><div class="phone"><img loading="lazy" src="img/train.webp" width="786" height="1704" alt="صفحة قطار 1008 من الإسكندرية إلى أسوان بمواعيد كل محطة"></div></section>
 
  <section class="stop"><i class="dot"></i><div>
-  <h2>المنبه على مزاجك</h2>
-  <p>كل حاجة تتغير وتتحفظ لوحدها.</p>
-  <ul><li>نغمات جاهزة، أو نغمة من موبايلك، أو أغنية</li><li>صوت يعلى واحدة واحدة</li><li>مدة الغفوة، والمسافة اللي يرن عندها</li></ul>
- </div><div class="phone"><img loading="lazy" src="img/alarm-settings.webp" width="786" height="1704" alt="إعدادات المنبه بالوضع الغامق: النغمات وعلو الصوت"></div></section>
+  <h2>اضبط المنبّه كما تريد</h2>
+  <p>تُحفظ اختياراتك تلقائيًا.</p>
+  <ul><li>نغمات جاهزة، أو نغمة من هاتفك، أو أي ملف صوتي</li><li>صوت يرتفع تدريجيًا</li><li>مدة الغفوة والمسافة التي يرنّ عندها</li></ul>
+ </div><div class="phone"><img loading="lazy" src="img/alarm-settings.webp" width="786" height="1704" alt="إعدادات المنبّه بالوضع الداكن: النغمات ومستوى الصوت"></div></section>
 </main>
 
 <section class="how"><div class="in">
- <h2>إزاي تنزّله؟</h2>
+ <h2>طريقة التثبيت</h2>
  <ol>
-  <li><h3>دوس "حمّل التطبيق"</h3><p>لو فاتح من فيسبوك أو ماسنجر والتحميل مابدأش، افتح اللينك في كروم.</p></li>
-  <li><h3>افتح الملف</h3><p>هتلاقيه في الإشعارات أو في "التنزيلات" باسم egypt-trains.apk.</p></li>
-  <li><h3>اسمح بالتثبيت</h3><p>الموبايل هيسألك أول مرة بس، لأن التطبيق لسه مش على جوجل بلاي. اسمح للمتصفح، وارجع دوس "تثبيت".</p></li>
+  <li><h3>اضغط «تحميل التطبيق»</h3><p>إذا فتحت الصفحة من فيسبوك أو ماسنجر ولم يبدأ التحميل، فافتح الرابط في متصفح Chrome.</p></li>
+  <li><h3>افتح الملف</h3><p>ستجده في الإشعارات أو في مجلد «التنزيلات» باسم egypt-trains.apk.</p></li>
+  <li><h3>اسمح بالتثبيت</h3><p>يسألك الهاتف في المرة الأولى فقط، لأن التطبيق ليس على Google Play بعد. اسمح للمتصفح، ثم عُد واضغط «تثبيت».</p></li>
  </ol>
 </div></section>
 
 <section class="know"><div class="in">
- <div><h3>دي نسخة تجريبية</h3><p>ممكن تلاقي غلطة في ميعاد أو سعر. متعتمدش على المنبه لوحده أول كام مرة، وراجع ميعاد السفر المهم من السكة الحديد.</p></div>
- <div><h3>لقيت مشكلة؟</h3><p>خد صورة للشاشة وابعتها للي بعتلك اللينك، مع رقم القطر ونوع موبايلك. ده أكتر حاجة بتساعدنا.</p></div>
- <div><h3>مكانك ليك انت</h3><p>التطبيق بيطلب مكانك لما تستخدم المنبه أو السرعة أو الخريطة بس، وبيحسب كل حاجة على موبايلك من غير ما يبعته لنا.</p></div>
+ <div><h3>هذه نسخة تجريبية</h3><p>قد تجد خطأً في موعد أو سعر. لا تعتمد على المنبّه وحده في المرات الأولى، وتأكد من مواعيد الرحلات المهمة من السكة الحديد.</p></div>
+ <div><h3>موعد الوصول تقديري</h3><p>يعتمد الحساب على إشارة GPS وسرعة القطار، ويزداد دقة كلما اقتربت من محطتك.</p></div>
+ <div><h3>موقعك يبقى على هاتفك</h3><p>يطلب التطبيق موقعك عند استخدام المنبّه أو السرعة أو الخريطة فقط، ويُجري الحساب على هاتفك دون إرسال موقعك إلينا.</p></div>
+</div></section>
+
+<section class="talk" id="contact"><div class="in">
+ <h2>تواصل مع MRECode</h2>
+ <p>وجدت خطأً أو لديك اقتراح؟ راسلنا مباشرةً. أرسل رقم القطار ونوع هاتفك وصورة للشاشة إن أمكن.</p>
+ <div class="touch"><a href="https://wa.me/201553668845?text=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA%3A%20">واتساب <bdi dir="ltr">+20 155 366 8845</bdi></a><a href="mailto:riyadm2001@gmail.com?subject=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA">البريد <bdi dir="ltr">riyadm2001@gmail.com</bdi></a></div>
 </div></section>
 
 <footer class="end"><div class="in">
- <h2>جرّبه في مشوارك الجاي</h2>
- <a class="get" href="egypt-trains.apk">حمّل التطبيق</a>
- <small>تطبيق غير رسمي ولا يتبع الهيئة القومية لسكك حديد مصر. الخرايط © مساهمو OpenStreetMap.</small>
+ <h2>جرّبه في رحلتك القادمة</h2>
+ <a class="get" href="egypt-trains.apk">تحميل التطبيق</a>
+ <p class="by" dir="ltr">made by MRECode</p>
+ <small>تطبيق غير رسمي ولا يتبع الهيئة القومية لسكك حديد مصر. الخرائط © مساهمو OpenStreetMap.</small>
 </div></footer>
 <script>
 {
 const say=t=>{const w=document.getElementById('warn');w.textContent=t;w.hidden=false};
 const ua=navigator.userAgent;
-if(/iPhone|iPad|iPod/.test(ua))say('النسخة دي للأندرويد بس. نسخة الآيفون لسه بتتجهّز.');
-else if(/FBAN|FBAV|Instagram|; wv\)/.test(ua))say('لو التحميل مابدأش: افتح القائمة فوق، واختار "فتح في المتصفح".');
+if(/iPhone|iPad|iPod/.test(ua))say('هذه النسخة للأندرويد فقط. نسخة الآيفون قيد الإعداد.');
+else if(/FBAN|FBAV|Instagram|; wv\)/.test(ua))say('إذا لم يبدأ التحميل، فافتح القائمة في الأعلى واختر «فتح في المتصفح».');
 }
 </script>
 </body>
