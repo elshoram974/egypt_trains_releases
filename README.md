@@ -6,7 +6,7 @@
 
 **نام في القطر وانت مطمّن.** مواعيد قطارات مصر من غير نت، وسرعة القطر الحقيقية، ومنبه يصحّيك قبل محطتك.
 
-### [⬇ حمّل التطبيق للأندرويد](https://github.com/elshoram974/egypt_trains_releases/releases/latest/download/egypt-trains.apk)
+### [⬇ حمّل التطبيق للأندرويد](https://github.com/elshoram974/egypt_trains_releases/raw/main/egypt-trains.apk)
 
 [شوف صفحة التطبيق](https://elshoram974.github.io/egypt_trains_releases/)
 

@@ -95,8 +95,8 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4}
   <div class="name"><img src="img/icon.png" width="54" height="54" alt="">مواعيد القطارات</div>
   <h1>نام في القطر وانت مطمّن</h1>
   <p>مواعيد قطارات مصر في موبايلك من غير نت، ومنبه بيصحّيك قبل محطتك، وسرعة القطر وهتوصل الساعة كام بجد.</p>
-  <a class="get" id="get" href="https://github.com/elshoram974/egypt_trains_releases/releases/latest/download/egypt-trains.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>حمّل التطبيق مجانًا</a>
-  <p class="under">للأندرويد، حوالي 40 ميجا. <span id="version"></span></p>
+  <a class="get" id="get" href="egypt-trains.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>حمّل التطبيق مجانًا</a>
+  <p class="under">للأندرويد، حوالي 40 ميجا. نسخة 32، 27 ديسمبر 2026.</p>
   <p class="warn" id="warn" hidden></p>
  </div>
  <div class="phones">
@@ -155,7 +155,7 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4}
 
 <footer class="end"><div class="in">
  <h2>جرّبه في مشوارك الجاي</h2>
- <a class="get" href="https://github.com/elshoram974/egypt_trains_releases/releases/latest/download/egypt-trains.apk">حمّل التطبيق</a>
+ <a class="get" href="egypt-trains.apk">حمّل التطبيق</a>
  <small>تطبيق غير رسمي ولا يتبع الهيئة القومية لسكك حديد مصر. الخرايط © مساهمو OpenStreetMap.</small>
 </div></footer>
 <script>
@@ -164,10 +164,6 @@ const say=t=>{const w=document.getElementById('warn');w.textContent=t;w.hidden=f
 const ua=navigator.userAgent;
 if(/iPhone|iPad|iPod/.test(ua))say('النسخة دي للأندرويد بس. نسخة الآيفون لسه بتتجهّز.');
 else if(/FBAN|FBAV|Instagram|; wv\)/.test(ua))say('لو التحميل مابدأش: افتح القائمة فوق، واختار "فتح في المتصفح".');
-fetch('https://api.github.com/repos/elshoram974/egypt_trains_releases/releases/latest').then(r=>r.ok?r.json():0).then(r=>{
- if(!r)return;
- const d=new Date(r.published_at).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long'});
- document.getElementById('version').textContent=`${r.name}، ${d}.`}).catch(()=>{});
 }
 </script>
 </body>
