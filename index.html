@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مواعيد القطارات: موعد وصول قطارك الفعلي</title>
+<title>MRE قطارات مصر: مواعيد القطارات وموعد وصولك الفعلي</title>
 <meta name="description" content="اعرف موعد وصول قطارك الفعلي، محسوبًا من موقعك وسرعة القطار، مع مواعيد قطارات مصر بدون إنترنت ومنبّه يوقظك قبل محطتك. تطبيق مجاني للأندرويد.">
 <meta name="author" content="MRECode">
 <link rel="canonical" href="https://elshoram974.github.io/egypt_trains_releases/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
-<meta property="og:site_name" content="مواعيد القطارات">
+<meta property="og:site_name" content="MRE Egypt Trains">
 <meta property="og:title" content="اعرف متى يصل قطارك فعلًا">
 <meta property="og:description" content="يحسب التطبيق موعد وصولك من موقعك وسرعة القطار، ويوضح التأخير، وينبّهك قبل محطتك. مواعيد قطارات مصر بدون إنترنت.">
 <meta property="og:url" content="https://elshoram974.github.io/egypt_trains_releases/">
 <meta property="og:image" content="https://elshoram974.github.io/egypt_trains_releases/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="تطبيق مواعيد القطارات: يتبقى 24 دقيقة، والوصول 11:33 ص، والتأخير 3 دقائق">
+<meta property="og:image:alt" content="تطبيق MRE قطارات مصر: يتبقى 24 دقيقة، والوصول 11:33 ص، والتأخير 3 دقائق">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07544f">
 <link rel="icon" href="img/icon.png">
@@ -36,6 +36,7 @@ a{color:inherit}
 .hero .in{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,56px);align-items:center;min-height:min(700px,92vh)}
 .name{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px}
 .name img{width:54px;border-radius:13px}
+.name span{display:grid;line-height:1.25}.name small{font-size:13px;font-weight:400;opacity:.85;text-align:right}
 .say{padding-block:44px}
 h1{text-wrap:balance;font-size:clamp(35px,5.4vw,58px);line-height:1.28;margin-block:22px 14px}
 .say>p{font-size:19px;max-width:32em;color:#e2f4f1}
@@ -104,11 +105,11 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4}
 <body>
 <header class="hero"><div class="in">
  <div class="say">
-  <div class="name"><img src="img/icon.png" width="54" height="54" alt="">مواعيد القطارات</div>
+  <div class="name"><img src="img/icon.png" width="54" height="54" alt=""><span>MRE قطارات مصر<small dir="ltr">MRE Egypt Trains</small></span></div>
   <h1>اعرف متى يصل قطارك فعلًا</h1>
   <p>يحسب التطبيق موعد وصولك من موقعك وسرعة القطار، ويوضح مقدار التأخير، وينبّهك قبل محطتك. ومعه مواعيد قطارات مصر كاملة بدون إنترنت.</p>
   <a class="get" id="get" href="egypt-trains.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>تحميل التطبيق مجانًا</a>
-  <p class="under">للأندرويد، نحو 40 ميجابايت. الإصدار 33، ديسمبر 2026.</p>
+  <p class="under">للأندرويد، نحو 40 ميجابايت. الإصدار 34، ديسمبر 2026.</p>
   <p class="warn" id="warn" hidden></p>
  </div>
  <div class="phones">
@@ -140,7 +141,7 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4}
  <section class="stop"><i class="dot"></i><div>
   <h2>كل قطار بتفاصيله</h2>
   <p>اختر محطة القيام ومحطة الوصول، ليظهر لك أقرب قطار والوقت المتبقي على قيامه.</p>
-  <ul><li>من أين يبدأ القطار وأين ينتهي، ونوعه وسعره التقريبي</li><li>أيام التشغيل، حتى لا تنتظر قطارًا لا يعمل اليوم</li><li>كل محطات التوقف ومواعيدها</li></ul>
+  <ul><li>من أين يبدأ القطار وأين ينتهي، ونوعه: VIP أو إسباني أو فرنساوي أو روسي، وسعر كل درجة</li><li>أيام التشغيل، حتى لا تنتظر قطارًا لا يعمل اليوم</li><li>كل محطات التوقف ومواعيدها</li></ul>
  </div><div class="phone"><img loading="lazy" src="img/train.webp" width="786" height="1704" alt="صفحة قطار 1008 من الإسكندرية إلى أسوان بمواعيد كل محطة"></div></section>
 
  <section class="stop"><i class="dot"></i><div>
@@ -168,7 +169,7 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4}
 <section class="talk" id="contact"><div class="in">
  <h2>تواصل مع MRECode</h2>
  <p>وجدت خطأً أو لديك اقتراح؟ راسلنا مباشرةً. أرسل رقم القطار ونوع هاتفك وصورة للشاشة إن أمكن.</p>
- <div class="touch"><a href="https://wa.me/201553668845?text=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA%3A%20">واتساب <bdi dir="ltr">+20 155 366 8845</bdi></a><a href="mailto:riyadm2001@gmail.com?subject=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA">البريد <bdi dir="ltr">riyadm2001@gmail.com</bdi></a></div>
+ <div class="touch"><a href="https://wa.me/201553668845?text=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20MRE%20%D9%82%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%85%D8%B5%D8%B1%3A%20">واتساب <bdi dir="ltr">+20 155 366 8845</bdi></a><a href="mailto:riyadm2001@gmail.com?subject=%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20MRE%20%D9%82%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%85%D8%B5%D8%B1">البريد <bdi dir="ltr">riyadm2001@gmail.com</bdi></a></div>
 </div></section>
 
 <footer class="end"><div class="in">
