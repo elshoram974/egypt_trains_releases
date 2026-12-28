@@ -6,13 +6,13 @@
 <title>MRE قطارات مصر: مواعيد القطارات وموعد وصولك الفعلي</title>
 <meta name="description" content="اعرف موعد وصول قطارك الفعلي، محسوبًا من موقعك وسرعة القطار، مع مواعيد قطارات مصر بدون إنترنت ومنبّه يوقظك قبل محطتك. تطبيق مجاني للأندرويد.">
 <meta name="author" content="MRECode">
-<link rel="canonical" href="https://elshoram974.github.io/egypt_trains_releases/">
+<link rel="canonical" href="https://train.mrecode.net/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:site_name" content="MRE Egypt Trains">
 <meta property="og:title" content="اعرف متى يصل قطارك فعلًا">
 <meta property="og:description" content="يحسب التطبيق موعد وصولك من موقعك وسرعة القطار، ويوضح التأخير، وينبّهك قبل محطتك. مواعيد قطارات مصر بدون إنترنت.">
-<meta property="og:url" content="https://elshoram974.github.io/egypt_trains_releases/">
+<meta property="og:url" content="https://train.mrecode.net/">
 <meta property="og:image" content="https://elshoram974.github.io/egypt_trains_releases/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -81,6 +81,7 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4}
 .end{background:var(--deep);color:#fff;text-align:center;padding-block:clamp(40px,6vw,72px)}
 .end small{display:block;margin-top:34px;font-size:14px;color:#bfe0db}
 @media(max-width:820px){
+ .act{margin-top:22px}.act .get,.share{width:100%}
  .hero .in{grid-template-columns:1fr;min-height:0}
  .say{padding-block:26px 0}.get{width:100%}
  .phones{height:430px;max-width:440px;width:100%;margin-inline:auto}
@@ -91,7 +92,12 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4}
  .how ol,.know .in{grid-template-columns:1fr}
  .how li{display:grid;grid-template-columns:46px 1fr;column-gap:14px}.how li::before{grid-row:span 2}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.get{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.get,.bar,.ask summary::after{transition:none}}
+/* Each stop rises as it is reached, where the browser can do it by itself. */
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .stop>div,.how li,.know .in>div{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ @keyframes rise{from{opacity:0;transform:translateY(36px)}}
+}}
 .touch{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .touch a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 24px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--line);color:var(--line)}
 .touch a:first-child{background:var(--line);color:var(--bg)}
@@ -100,17 +106,52 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4}
 .talk{border-top:1px solid var(--field);padding-block:clamp(36px,5vw,64px)}
 .talk p{color:var(--soft);max-width:38em;margin-top:6px}
 .by{margin-top:26px;font-size:18px}
+/* A bar that follows once the first button is out of sight. */
+.bar{position:fixed;inset-inline:0;top:0;z-index:9;background:#07544ff2;color:#fff;box-shadow:0 6px 20px #00211e40;transform:translateY(-110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.bar.on{transform:none;visibility:visible}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+.bar .name{font-size:17px}.bar .name img{width:38px;border-radius:10px}
+.bar .name{white-space:nowrap}
+.bar .get{width:auto;margin:0;min-height:44px;padding:6px 22px;font-size:16px}
+.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.act .get{margin:0}
+.share{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:12px 26px;border-radius:99px;border:2px solid #ffffff80;background:none;color:#fff;font:700 18px Cairo,Tahoma,sans-serif;cursor:pointer}
+.share:hover{border-color:#fff}
+.share:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.share svg{width:22px;flex:none}
+.scan{display:flex;align-items:center;gap:16px;margin-top:22px;font-size:15px;color:#e2f4f1;max-width:25em}
+.scan svg{width:104px;height:104px;flex:none;border-radius:12px}
+/* Scanning is for someone reading on a computer. */
+@media(hover:none),(max-width:820px){.scan{display:none}}
+.ask{padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--field)}
+.ask .in{max-width:820px}
+.ask h2{margin-bottom:18px}
+.ask details{border-bottom:1px solid var(--field)}
+.ask summary{cursor:pointer;font-weight:700;font-size:19px;padding-block:14px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ask summary::-webkit-details-marker{display:none}
+.ask summary::after{content:"+";flex:none;font-size:28px;line-height:1;color:var(--line);transition:transform .2s}
+.ask details[open] summary::after{transform:rotate(45deg)}
+.ask summary:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+.ask p{color:var(--soft);padding-bottom:16px}
 </style>
 </head>
 <body>
+<div class="bar" id="bar"><div class="in">
+ <div class="name"><img src="img/icon.png" width="38" height="38" alt=""><span>MRE قطارات مصر</span></div>
+ <a class="get" href="egypt-trains.apk">تحميل</a>
+</div></div>
+
 <header class="hero"><div class="in">
  <div class="say">
   <div class="name"><img src="img/icon.png" width="54" height="54" alt=""><span>MRE قطارات مصر<small dir="ltr">MRE Egypt Trains</small></span></div>
   <h1>اعرف متى يصل قطارك فعلًا</h1>
   <p>يحسب التطبيق موعد وصولك من موقعك وسرعة القطار، ويوضح مقدار التأخير، وينبّهك قبل محطتك. ومعه مواعيد قطارات مصر كاملة بدون إنترنت.</p>
-  <a class="get" id="get" href="egypt-trains.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>تحميل التطبيق مجانًا</a>
+  <div class="act"><a class="get" id="get" href="egypt-trains.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg>تحميل التطبيق مجانًا</a>
+   <button class="share" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span aria-live="polite">شارك الصفحة</span></button>
+  </div>
   <p class="under">للأندرويد، نحو 45 ميجابايت. الإصدار 39، ديسمبر 2026.</p>
   <p class="warn" id="warn" hidden></p>
+  <div class="scan"><svg viewBox="0 0 29 29" role="img" aria-label="رمز QR لفتح هذه الصفحة على هاتفك" shape-rendering="crispEdges"><rect width="29" height="29" fill="#fff"/><path fill="#0b1413" d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM26 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM18 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM25 15h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM2 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM26 17h1v1h-1zM2 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM26 25h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1z"/></svg><span>تقرأ من الكمبيوتر؟ وجّه كاميرا هاتفك نحو الرمز لتفتح الصفحة وتحمّل التطبيق.</span></div>
  </div>
  <div class="phones">
   <div class="phone a"><img src="img/ride.webp" width="786" height="1704" alt="الطريق إلى الإسكندرية: يتبقى 24 دقيقة، والوصول 11:33 ص، والموعد الأصلي 11:30 ص، والتأخير 3 دقائق"></div>
@@ -178,6 +219,16 @@ h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4}
  <div><h3>موقعك يبقى على هاتفك</h3><p>يطلب التطبيق موقعك عند استخدام المنبّه أو السرعة أو الخريطة فقط، ويُجري الحساب على هاتفك دون إرسال موقعك إلينا، ولا يُرسل مكان قطارك إلا إذا اخترت مشاركته بنفسك.</p></div>
 </div></section>
 
+<section class="ask"><div class="in">
+ <h2>أسئلة شائعة</h2>
+ <details><summary>هل التطبيق مجاني؟</summary><p>نعم، مجاني وبدون إعلانات، ولا تحتاج إلى تسجيل لمعرفة المواعيد.</p></details>
+ <details><summary>هل يعمل بدون إنترنت؟</summary><p>المواعيد كلها محفوظة على هاتفك. تحتاج إلى الإنترنت لتحديثها، ولمعرفة الإلغاءات والتأخيرات المعلنة، ولعرض خريطة الشوارع.</p></details>
+ <details><summary>هل هو تطبيق السكة الحديد؟</summary><p>لا، هو تطبيق غير رسمي من MRECode، ولا يتبع الهيئة القومية لسكك حديد مصر.</p></details>
+ <details><summary>هل يوجد للآيفون؟</summary><p>ليس بعد، ونسخة الآيفون قيد الإعداد.</p></details>
+ <details><summary>كيف أحدّث التطبيق؟</summary><p>يخبرك التطبيق عند صدور إصدار جديد. ثبّته فوق القديم فتبقى قطاراتك المفضلة وإعداداتك كما هي. أما المواعيد فتتحدّث داخل التطبيق دون تحميله من جديد.</p></details>
+ <details><summary>وجدت موعدًا أو سعرًا خطأ؟</summary><p>راسلنا على واتساب برقم القطار وصورة للشاشة، ونصلحه في تحديث المواعيد القادم.</p></details>
+</div></section>
+
 <section class="talk" id="contact"><div class="in">
  <h2>تواصل مع MRECode</h2>
  <p>وجدت خطأً أو لديك اقتراح؟ راسلنا مباشرةً. أرسل رقم القطار ونوع هاتفك وصورة للشاشة إن أمكن.</p>
@@ -196,6 +247,18 @@ const say=t=>{const w=document.getElementById('warn');w.textContent=t;w.hidden=f
 const ua=navigator.userAgent;
 if(/iPhone|iPad|iPod/.test(ua))say('هذه النسخة للأندرويد فقط. نسخة الآيفون قيد الإعداد.');
 else if(/FBAN|FBAV|Instagram|; wv\)/.test(ua))say('إذا لم يبدأ التحميل، فافتح القائمة في الأعلى واختر «فتح في المتصفح».');
+
+const bar=document.getElementById('bar');
+new IntersectionObserver(([e])=>bar.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.getElementById('get'));
+
+const share=document.getElementById('share'),label=share.querySelector('span');
+share.onclick=async()=>{
+ const url=document.querySelector('link[rel=canonical]').href;
+ try{
+  if(navigator.share)await navigator.share({title:'MRE قطارات مصر',text:'اعرف متى يصل قطارك فعلًا',url});
+  else{await navigator.clipboard.writeText(url);label.textContent='نُسخ الرابط';setTimeout(()=>label.textContent='شارك الصفحة',2000)}
+ }catch{}
+};
 }
 </script>
 </body>

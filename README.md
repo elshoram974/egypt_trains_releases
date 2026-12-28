@@ -10,7 +10,7 @@ MRE Egypt Trains
 
 ### [⬇ تحميل التطبيق للأندرويد](https://github.com/elshoram974/egypt_trains_releases/raw/main/egypt-trains.apk)
 
-[صفحة التطبيق](https://elshoram974.github.io/egypt_trains_releases/)
+[صفحة التطبيق](https://train.mrecode.net/)
 
 <img src="img/ride.webp" width="24%" alt="موعد الوصول الفعلي والسرعة"> <img src="img/trains.webp" width="24%" alt="المواعيد والأسعار"> <img src="img/alarm-map.webp" width="24%" alt="منبّه الوصول على الخريطة"> <img src="img/ringing.webp" width="24%" alt="المنبّه يرنّ">
 
